@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { Progressbar } from "../../../AbstractElements";
 import SvgIcon from "../../../Components/Common/Component/SvgIcon";
-import apiClient from "../../../api/client";
+import { fetchTariffRequests } from "../../../store/slices/tariffRequestsSlice";
 
 const TARIFF_NAME = {
   package_1000: "Standart",
@@ -36,21 +37,18 @@ const formatPackagePrice = (item) => {
 };
 
 const CartHeader = () => {
+  const dispatch = useDispatch();
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [requests, setRequests] = useState(null);
-
-  const getTariffRequests = async () => {
-    try {
-      const { data } = await apiClient.get("/api/client/request/packages");
-      setRequests(data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  const requests = useSelector((state) => state.tariffRequests.data);
+  const tariffRequestsStatus = useSelector(
+    (state) => state.tariffRequests.status,
+  );
 
   useEffect(() => {
-    getTariffRequests();
-  }, []);
+    if (tariffRequestsStatus === "idle") {
+      dispatch(fetchTariffRequests());
+    }
+  }, [dispatch, tariffRequestsStatus]);
 
   const requestItems = requests?.items || [];
 
@@ -151,14 +149,14 @@ const CartHeader = () => {
             );
           })}
 
-          <li className="text-center pt-2">
+          <div className="text-center pt-2 px-3">
             <Link
               to={`${process.env.PUBLIC_URL}/pricing`}
-              className="btn btn-primary view-checkout"
+              className="btn btn-primary view-checkout w-100"
             >
               Открыть тарифы
             </Link>
-          </li>
+          </div>
         </ul>
       </div>
     </li>

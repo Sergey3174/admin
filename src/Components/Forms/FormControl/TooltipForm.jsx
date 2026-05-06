@@ -14,6 +14,8 @@ import { Btn } from "../../../AbstractElements";
 import apiClient from "../../../api/client";
 import Spinner from "../../../CommonElements/Spinner/index";
 import { toast } from "react-toastify";
+import { fetchTariffRequests } from "../../../store/slices/tariffRequestsSlice";
+import { useDispatch } from "react-redux";
 
 const TransferForm = ({ optionForm, setQrResponse }) => {
   const {
@@ -28,6 +30,8 @@ const TransferForm = ({ optionForm, setQrResponse }) => {
   } = useForm();
   const [validateClass, setValidateClass] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  const dispatch = useDispatch();
 
   const validateContactField = () => {
     const { card_number, phone_number } = getValues();
@@ -74,6 +78,7 @@ const TransferForm = ({ optionForm, setQrResponse }) => {
         { params: filteredData },
       );
       setQrResponse(dataRes);
+      dispatch(fetchTariffRequests());
       reset();
     } catch (error) {
       const textError =
@@ -179,8 +184,7 @@ const TransferForm = ({ optionForm, setQrResponse }) => {
               Card Number{" "}
               {(errors.card_number || errors.phone_number) && (
                 <span className=" text-danger">
-                  {errors.card_number?.message ||
-                    errors.phone_number?.message}
+                  {errors.card_number?.message || errors.phone_number?.message}
                 </span>
               )}
             </Label>
@@ -205,8 +209,7 @@ const TransferForm = ({ optionForm, setQrResponse }) => {
               Phone Number{" "}
               {(errors.card_number || errors.phone_number) && (
                 <span className=" text-danger">
-                  {errors.card_number?.message ||
-                    errors.phone_number?.message}
+                  {errors.card_number?.message || errors.phone_number?.message}
                 </span>
               )}
             </Label>
