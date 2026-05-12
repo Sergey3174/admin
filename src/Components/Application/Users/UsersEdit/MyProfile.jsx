@@ -211,7 +211,7 @@ const MyProfileEdit = () => {
 
   return (
     <Fragment>
-      <Card className="user-profile-card  text-white">
+      <Card className="user-profile-card text-white h-100 w-100">
         <style>
           {`
             .user-profile-card .profile-summary {

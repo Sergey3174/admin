@@ -25,7 +25,7 @@ const RightHeader = () => {
         <UL attrUL={{ className: "simple-list nav-menus flex-row" }}>
           {/* <Language />
           <Searchbar /> */}
-          <BookmarkHeader />
+          {/* <BookmarkHeader /> */}
           {/* <MoonLight /> */}
           <CartHeader />
           {/* <Notificationbar /> */}

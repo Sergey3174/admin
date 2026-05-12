@@ -310,7 +310,7 @@ const SidebarMenuItems = ({
 
             <div
               className="sidebar-children-list"
-              style={{ marginTop: "auto", marginBottom: "25px" }}
+              style={{ marginTop: "auto", marginBottom: "10px" }}
             >
               {Item.BottomItems.filter(
                 (menuItem) => menuItem.children?.length,

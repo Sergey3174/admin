@@ -7,6 +7,7 @@ import UserDetails2 from "./UserDetail2";
 import UserDetails3 from "./UserDetails3";
 import UserDetails4 from "./UserDetail4";
 import MyProfileEdit from "../UsersEdit/MyProfile";
+import RequestsCard from "../UsersEdit/RequestsCard";
 
 const UsersProfileContain = () => {
   return (
@@ -16,11 +17,14 @@ const UsersProfileContain = () => {
         parent="Users"
         title="User Profile"
       />
-      <Container fluid={true}>
+      <Container fluid={true} className="mb-2">
         <div className="edit-profile'">
-          <Row className="px-2">
+          <Row className="px-2 gap-2 align-items-stretch">
             <Col xl="4">
               <MyProfileEdit />
+            </Col>
+            <Col>
+              <RequestsCard />
             </Col>
             {/* <UserProfile /> */}
 
