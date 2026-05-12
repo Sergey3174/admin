@@ -1,7 +1,5 @@
 export const MENUITEMS = [
   {
-    menutitle: "General",
-    menucontent: "Dashboards,Widgets",
     Items: [
       {
         title: "Pages",
@@ -17,18 +15,55 @@ export const MENUITEMS = [
         ],
       },
       {
-        title: "Pricing",
+        title: "Service",
         icon: "ecommerce",
-        type: "link",
-        active: false,
-        path: `${process.env.PUBLIC_URL}/pricing`,
+        type: "sub",
+        children: [
+          {
+            title: "Pricing",
+            icon: "ecommerce",
+            type: "link",
+            active: false,
+            path: `${process.env.PUBLIC_URL}/service/pricing`,
+          },
+          {
+            title: "Orders",
+            icon: "knowledgebase",
+            type: "link",
+            active: false,
+            path: `${process.env.PUBLIC_URL}/service/orders`,
+          },
+          {
+            title: "Create QR",
+            icon: "knowledgebase",
+            type: "link",
+            active: false,
+            path: `${process.env.PUBLIC_URL}/service/create-qr-form`,
+          },
+        ],
       },
+    ],
+    BottomItems: [
       {
-        title: "Orders",
-        icon: "knowledgebase",
-        type: "link",
-        active: false,
-        path: `${process.env.PUBLIC_URL}/orders`,
+        title: "Information",
+        icon: "faq",
+        type: "sub",
+        children: [
+          {
+            title: "Profile",
+            icon: "ecommerce",
+            type: "link",
+            active: false,
+            path: `${process.env.PUBLIC_URL}/info/profile`,
+          },
+          {
+            title: "API",
+            icon: "knowledgebase",
+            type: "link",
+            active: false,
+            path: `http://185.80.234.165:5212/api/client/docs#`,
+          },
+        ],
       },
     ],
   },

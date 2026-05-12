@@ -1,4 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { FileText, LogIn, Mail, User } from "react-feather";
 import man from "../../../assets/images/dashboard/profile.png";
@@ -6,9 +7,11 @@ import man from "../../../assets/images/dashboard/profile.png";
 import { LI, UL, Image, P } from "../../../AbstractElements";
 import CustomizerContext from "../../../_helper/Customizer";
 import { Account, Admin, Inbox, LogOut, Taskboard } from "../../../Constant";
+import { resetStore } from "../../../store";
 
 const UserHeader = () => {
   const history = useNavigate();
+  const dispatch = useDispatch();
   const [profile, setProfile] = useState("");
   const [name, setName] = useState("Emay Walter");
   const { layoutURL } = useContext(CustomizerContext);
@@ -21,8 +24,10 @@ const UserHeader = () => {
   }, []);
 
   const Logout = () => {
+    dispatch(resetStore());
     localStorage.removeItem("profileURL");
     localStorage.removeItem("token");
+    localStorage.removeItem("userInfo");
     localStorage.removeItem("auth0_profile");
     localStorage.removeItem("Name");
     localStorage.removeItem("login");

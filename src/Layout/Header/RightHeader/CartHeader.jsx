@@ -151,7 +151,7 @@ const CartHeader = () => {
 
           <div className="text-center pt-2 px-3">
             <Link
-              to={`${process.env.PUBLIC_URL}/pricing`}
+              to={`${process.env.PUBLIC_URL}/service/pricing`}
               className="btn btn-primary view-checkout w-100"
             >
               Открыть тарифы

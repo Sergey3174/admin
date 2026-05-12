@@ -1147,8 +1147,34 @@ body {
 
                 > li {
                   .sidebar-link {
+                    transition:
+                      background-color 0.24s ease,
+                      color 0.24s ease,
+                      border-radius 0.24s ease;
                     &.active {
-                      background-color: rgba($primary-color, 0.2);
+                      background-color: #262932;
+                    }
+                  }
+
+                  &.sidebar-children-panel {
+                    .sidebar-children-card {
+                      background-color: lighten($dark-card-background, 4%);
+                      box-shadow: 0 10px 25px rgba($black, 0.22);
+                    }
+
+                    .sidebar-children-title {
+                      color: $white;
+                    }
+
+                    .sidebar-children-link {
+                      // background-color: rgba($primary-color, 0.14);
+                      color: $dark-all-font-color;
+
+                      &:hover,
+                      &.active {
+                        // background-color: rgba($primary-color, 0.24);
+                        color: var(--theme-deafult);
+                      }
                     }
                   }
 

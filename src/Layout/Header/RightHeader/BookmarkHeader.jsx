@@ -14,7 +14,9 @@ const BookmarkHeader = (props) => {
       <li className="onhover-dropdown">
         <div
           className="notification-box"
-          onClick={() => history(`${process.env.PUBLIC_URL}/create-qr-form`)}
+          onClick={() =>
+            history(`${process.env.PUBLIC_URL}/service/create-qr-form`)
+          }
         >
           <SvgIcon iconId="star" />
         </div>

@@ -140,6 +140,74 @@
         color: var(--theme-deafult);
       }
     }
+
+    .profile-otp {
+      .ant-otp {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-start;
+        width: 100%;
+      }
+    }
+
+    .profile-otp .ant-otp {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-start;
+      width: 100%;
+    }
+
+    .profile-otp .ant-input.ant-input-outlined.ant-otp-input,
+    .profile-otp .ant-otp-input,
+    .profile-otp input.ant-otp-input,
+    .profile-otp .ant-otp input[type='text'],
+    .theme-form .profile-otp .ant-input.ant-input-outlined.ant-otp-input,
+    .theme-form .profile-otp .ant-otp-input[type='text'],
+    .theme-form .profile-otp .ant-otp input[type='text'] {
+      width: 52px !important;
+      height: 52px !important;
+      padding: 0 !important;
+      border: 1px solid $light-color !important;
+      border-radius: 10px !important;
+      background-color: var(--white) !important;
+      color: $theme-body-font-color !important;
+      font-size: 18px !important;
+      font-weight: 600 !important;
+      text-align: center !important;
+      box-shadow: none !important;
+      transition: all 0.3s ease;
+
+      &:hover,
+      &:focus {
+        border-color: var(--theme-deafult) !important;
+        box-shadow: 0 0 0 4px rgba($primary-color, 0.12) !important;
+        outline: none;
+      }
+    }
+  }
+}
+
+body.dark-only {
+  .user-profile {
+    .social-media {
+      .profile-otp .ant-input.ant-input-outlined.ant-otp-input,
+      .profile-otp .ant-otp-input,
+      .profile-otp input.ant-otp-input,
+      .profile-otp .ant-otp input[type='text'],
+      .theme-form .profile-otp .ant-input.ant-input-outlined.ant-otp-input,
+      .theme-form .profile-otp .ant-otp-input[type='text'],
+      .theme-form .profile-otp .ant-otp input[type='text'] {
+        background-color: $dark-body-background !important;
+        border-color: $dark-border-color !important;
+        color: $dark-all-font-color !important;
+
+        &:hover,
+        &:focus {
+          border-color: var(--theme-deafult) !important;
+          box-shadow: 0 0 0 4px rgba($primary-color, 0.12) !important;
+        }
+      }
+    }
   }
 }
 

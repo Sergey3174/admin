@@ -13,17 +13,6 @@ import { useNavigate } from "react-router";
 import { LogIn } from "react-feather";
 
 const RightHeader = () => {
-  const history = useNavigate();
-
-  const Logout = () => {
-    localStorage.removeItem("profileURL");
-    localStorage.removeItem("token");
-    localStorage.removeItem("auth0_profile");
-    localStorage.removeItem("Name");
-    localStorage.removeItem("login");
-    localStorage.setItem("authenticated", false);
-    history(`${process.env.PUBLIC_URL}/login`);
-  };
   return (
     <Fragment>
       <Col
@@ -40,8 +29,6 @@ const RightHeader = () => {
           {/* <MoonLight /> */}
           <CartHeader />
           {/* <Notificationbar /> */}
-
-          <LogIn onClick={Logout} />
 
           {/* <UserHeader /> */}
         </UL>

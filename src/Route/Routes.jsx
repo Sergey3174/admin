@@ -3,6 +3,7 @@ import SamplePage from "../Components/Pages/PageLayout/SimplePage";
 import PricingMemberShip from "../Components/Application/Ecommerce/PricingMemberShip";
 import OrdersPage from "../Components/Pages/OrdersPage";
 import CreateQrFormPage from "../Components/Pages/CreateQrFormPage";
+import UsersProfileContain from "../Components/Application/Users/UsersProfile";
 
 export const routes = [
   // //page
@@ -11,15 +12,19 @@ export const routes = [
     Component: <SamplePage />,
   },
   {
-    path: `${process.env.PUBLIC_URL}/pricing`,
+    path: `${process.env.PUBLIC_URL}/service/pricing`,
     Component: <PricingMemberShip />,
   },
   {
-    path: `${process.env.PUBLIC_URL}/orders`,
+    path: `${process.env.PUBLIC_URL}/service/orders`,
     Component: <OrdersPage />,
   },
   {
-    path: `${process.env.PUBLIC_URL}/create-qr-form`,
+    path: `${process.env.PUBLIC_URL}/service/create-qr-form`,
     Component: <CreateQrFormPage />,
+  },
+  {
+    path: `${process.env.PUBLIC_URL}/info/profile`,
+    Component: <UsersProfileContain />,
   },
 ];

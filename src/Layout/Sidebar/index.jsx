@@ -39,26 +39,26 @@ const Sidebar = (props) => {
     window.addEventListener("resize", handleResize);
     handleResize();
     const currentUrl = window.location.pathname;
-    MENUITEMS.map((items) => {
-      items.Items.filter((Items) => {
-        if (Items.path === currentUrl) setNavActive(Items);
-        if (!Items.children) return false;
-        Items.children.filter((subItems) => {
-          if (subItems.path === currentUrl) setNavActive(subItems);
-          if (!subItems.children) return false;
-          subItems.children.filter((subSubItems) => {
-            if (subSubItems.path === currentUrl) {
-              setNavActive(subSubItems);
-              return true;
-            } else {
-              return false;
-            }
-          });
-          return subItems;
-        });
-        return Items;
-      });
-      return items;
+    const findActiveMenuItem = (menuEntry) => {
+      if (menuEntry.path === currentUrl) {
+        setNavActive(menuEntry);
+        return true;
+      }
+
+      if (!menuEntry.children) {
+        return false;
+      }
+
+      return menuEntry.children.some((childEntry) => findActiveMenuItem(childEntry));
+    };
+
+    MENUITEMS.forEach((menuGroup) => {
+      const topLevelEntries = [
+        ...(menuGroup.Items || []),
+        ...(menuGroup.BottomItems || []),
+      ];
+
+      topLevelEntries.some((menuEntry) => findActiveMenuItem(menuEntry));
     });
     window.addEventListener("scroll", handleScroll);
     handleScroll();
@@ -80,38 +80,54 @@ const Sidebar = (props) => {
   };
 
   const setNavActive = (item) => {
+    const resetMenuBranch = (menuEntry) => {
+      menuEntry.active = false;
+
+      if (!menuEntry.children) {
+        return;
+      }
+
+      menuEntry.children.forEach((childEntry) => {
+        resetMenuBranch(childEntry);
+      });
+    };
+
+    const topLevelEntries = (menuItems) => [
+      ...(menuItems.Items || []),
+      ...(menuItems.BottomItems || []),
+    ];
+
     MENUITEMS.map((menuItems) => {
-      menuItems.Items.filter((Items) => {
-        if (Items !== item) {
-          Items.active = false;
+      topLevelEntries(menuItems).forEach((entry) => {
+        if (entry !== item) {
+          resetMenuBranch(entry);
+
           const overlay = document.querySelector(".bg-overlay1");
           if (overlay) {
             overlay.classList.remove("active");
           }
         }
-        if (Items.children && Items.children.includes(item)) {
-          Items.active = true;
+
+        if (entry.children && entry.children.includes(item)) {
+          entry.active = true;
           const sidebarLinks = document.querySelector(".sidebar-links");
           if (sidebarLinks) {
             sidebarLinks.classList.add("active");
           }
         }
-        if (Items.children) {
-          Items.children.filter((submenuItems) => {
+
+        if (entry.children) {
+          entry.children.forEach((submenuItems) => {
             if (submenuItems.children && submenuItems.children.includes(item)) {
-              Items.active = true;
+              entry.active = true;
               submenuItems.active = true;
-              return true;
-            } else {
-              return false;
             }
           });
         }
-        return Items;
       });
       return menuItems;
     });
-    item.active = !item.active;
+    item.active = true;
     setMainMenu({ mainmenu: MENUITEMS });
   };
 

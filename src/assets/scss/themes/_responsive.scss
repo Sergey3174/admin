@@ -2040,7 +2040,7 @@
 
           .sidebar-main {
             .sidebar-links {
-              height: calc(100vh - 95px);
+              // height: calc(100vh - 95px);
             }
           }
 
@@ -2918,6 +2918,7 @@
   .page-wrapper {
     .page-body-wrapper {
       .page-title {
+        width: calc(100% + 30px);
         margin: 0 -15px 30px;
       }
     }
@@ -5428,13 +5429,27 @@
       }
 
       .page-title {
+        width: auto;
         margin: 0 0 30px;
+        padding-left: 15px;
+        padding-right: 15px;
         padding-top: 15px;
         padding-bottom: 15px;
 
         .row {
           h3 {
             font-size: 20px;
+          }
+        }
+
+        .breadcrumb {
+          justify-content: flex-start;
+          flex-wrap: wrap;
+          row-gap: 6px;
+          margin-top: 8px;
+
+          li {
+            letter-spacing: 0;
           }
         }
       }

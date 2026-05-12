@@ -19,11 +19,18 @@ const TARIFF_NAME = {
 const Standards = ({ tariffs }) => {
   return (
     <Fragment>
-      <CardBody className="pricing-content ">
-        <Row className="gap-4">
+      <CardBody className="pricing-content">
+        <Row className="g-4">
           {tariffs.map((tariff) => (
-            <Col xl="3 xl-50" sm="6" className="box-col-6" key={tariff?.key}>
-              <Card className="  text-center text-white pricing-simple">
+            <Col
+              xs="12"
+              md="6"
+              xl="3"
+              xxl="3"
+              className="d-flex"
+              key={tariff?.key}
+            >
+              <Card className="w-100 text-center text-white pricing-simple">
                 <CardBody className="pricingtable">
                   <H3>{TARIFF_NAME[tariff?.key] || "Tariff"}</H3>
                   <H1>{`$${tariff.price}`}</H1>
@@ -34,8 +41,13 @@ const Standards = ({ tariffs }) => {
                     }}
                   >
                     {tariff?.features?.length > 0 &&
-                      tariff?.features.map((feature) => (
-                        <LI attrLI={{ className: "border-0" }}>{feature}</LI>
+                      tariff?.features.map((feature, index) => (
+                        <LI
+                          attrLI={{ className: "border-0" }}
+                          key={`${tariff?.key}-${index}`}
+                        >
+                          {feature}
+                        </LI>
                       ))}
                   </UL>
                 </CardBody>
