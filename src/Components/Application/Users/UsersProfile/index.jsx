@@ -1,24 +1,31 @@
-import React, { Fragment } from "react";
+import React, { Fragment, useEffect } from "react";
 import { Col, Container, Row } from "reactstrap";
-import { Breadcrumbs } from "../../../../AbstractElements";
-import UserProfile from "../../../Bonus-Ui/Tour/UserProfile";
-import UserDetails from "./UserDetail";
-import UserDetails2 from "./UserDetail2";
-import UserDetails3 from "./UserDetails3";
-import UserDetails4 from "./UserDetail4";
 import MyProfileEdit from "../UsersEdit/MyProfile";
 import RequestsCard from "../UsersEdit/RequestsCard";
+import { useDispatch } from "react-redux";
+import { setBreadcrumb } from "../../../../store/slices/breadcrumsInfo";
 
 const UsersProfileContain = () => {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(
+      setBreadcrumb({
+        parent: "User Profile",
+        children: "User Profile",
+      }),
+    );
+  }, []);
+
   return (
     <Fragment>
-      <Breadcrumbs
+      {/* <Breadcrumbs
         mainTitle="User Profile"
         parent="Users"
         title="User Profile"
-      />
-      <Container fluid={true} className="mb-2">
-        <div className="edit-profile'">
+      /> */}
+      <Container fluid={true} className="mb-2 pt-4">
+        <div className="edit-profile">
           <Row className="px-2 gap-2 align-items-stretch">
             <Col xl="4">
               <MyProfileEdit />

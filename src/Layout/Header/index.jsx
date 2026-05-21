@@ -1,21 +1,27 @@
-import React, { Fragment, useState, useEffect, useCallback, useContext } from 'react';
-import { Form, Row } from 'reactstrap';
-import { X } from 'react-feather';
-import { Link } from 'react-router-dom';
-import CustomContext from '../../_helper/Customizer';
-import Leftbar from './Leftbar/index';
-import RightHeader from './RightHeader/index';
-import { MENUITEMS } from '../Sidebar/Menu';
-import { Loading } from '../../Constant';
-import SvgIcon from '../../Components/Common/Component/SvgIcon';
+import React, {
+  Fragment,
+  useState,
+  useEffect,
+  useCallback,
+  useContext,
+} from "react";
+import { Form, Row } from "reactstrap";
+import { X } from "react-feather";
+import { Link } from "react-router-dom";
+import CustomContext from "../../_helper/Customizer";
+import Leftbar from "./Leftbar/index";
+import RightHeader from "./RightHeader/index";
+import { MENUITEMS } from "../Sidebar/Menu";
+import { Loading } from "../../Constant";
+import SvgIcon from "../../Components/Common/Component/SvgIcon";
 
 const Header = () => {
-  const id = window.location.pathname.split('/').pop();
+  const id = window.location.pathname.split("/").pop();
   const layout = id;
   const { toggleIcon } = useContext(CustomContext);
   // eslint-disable-next-line
   const [mainmenu, setMainMenu] = useState(MENUITEMS);
-  const [searchValue, setsearchValue] = useState('');
+  const [searchValue, setsearchValue] = useState("");
   // eslint-disable-next-line
   const [searchResult, setSearchResult] = useState(false);
   // eslint-disable-next-line
@@ -29,14 +35,14 @@ const Header = () => {
 
   const escFunction = useCallback((event) => {
     if (event.keyCode === 27) {
-      setsearchValue('');
+      setsearchValue("");
     }
   }, []);
 
   useEffect(() => {
-    document.addEventListener('keydown', escFunction, false);
+    document.addEventListener("keydown", escFunction, false);
     return () => {
-      document.removeEventListener('keydown', escFunction, false);
+      document.removeEventListener("keydown", escFunction, false);
     };
   }, [escFunction]);
 
@@ -46,12 +52,18 @@ const Header = () => {
 
     mainmenu.map((menuItems) => {
       menuItems.Items.filter((mItems) => {
-        if (mItems.title.toLowerCase().includes(keyword) && mItems.type === 'link') {
+        if (
+          mItems.title.toLowerCase().includes(keyword) &&
+          mItems.type === "link"
+        ) {
           items.push(mItems);
         }
         if (!mItems.children) return false;
         mItems.children.filter((subItems) => {
-          if (subItems.title.toLowerCase().includes(keyword) && subItems.type === 'link') {
+          if (
+            subItems.title.toLowerCase().includes(keyword) &&
+            subItems.type === "link"
+          ) {
             subItems.icon = mItems.icon;
             items.push(subItems);
           }
@@ -76,16 +88,16 @@ const Header = () => {
   const checkSearchResultEmpty = (items) => {
     if (!items.length) {
       setSearchResultEmpty(true);
-      document.querySelector('.empty-menu').classList.add('is-open');
+      document.querySelector(".empty-menu").classList.add("is-open");
     } else {
       setSearchResultEmpty(false);
-      document.querySelector('.empty-menu').classList.remove('is-open');
+      document.querySelector(".empty-menu").classList.remove("is-open");
     }
   };
 
   const addFix = () => {
     setSearchResult(true);
-    document.querySelector('.Typeahead-menu').classList.add('is-open');
+    document.querySelector(".Typeahead-menu").classList.add("is-open");
     document.body.classList.add(`${layout_type}`);
     // if (document.body.classList.value !== 'box-layout') {
     //   document.body.classList.add('offcanvas');
@@ -94,17 +106,17 @@ const Header = () => {
 
   const removeFix = () => {
     setSearchResult(false);
-    setsearchValue('');
-    document.querySelector('.Typeahead-menu').classList.remove('is-open');
+    setsearchValue("");
+    document.querySelector(".Typeahead-menu").classList.remove("is-open");
     document.body.classList.add(`${layout_type}`);
-    document.body.classList.remove('offcanvas');
+    document.body.classList.remove("offcanvas");
   };
 
   return (
     <Fragment>
-      <div className={`page-header ${toggleIcon ? 'close_icon' : ''}`}>
-        <Row className='header-wrapper m-0'>
-          <Form className='form-inline search-full col' action='#' method='get'>
+      <div className={`page-header d-flex ${toggleIcon ? "close_icon" : ""}`}>
+        <div className="header-wrapper m-0 d-flex">
+          {/* <Form className='form-inline search-full col' action='#' method='get'>
             <div className='form-group w-100'>
               <div className='Typeahead Typeahead--twitterUsers'>
                 <div className='u-posRelative'>
@@ -142,10 +154,10 @@ const Header = () => {
                 </div>
               </div>
             </div>
-          </Form>
+          </Form> */}
           <Leftbar />
           <RightHeader />
-        </Row>
+        </div>
       </div>
     </Fragment>
   );

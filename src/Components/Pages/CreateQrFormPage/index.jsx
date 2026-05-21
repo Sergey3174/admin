@@ -1,14 +1,26 @@
 import React, { Fragment, useEffect, useState } from "react";
 import { Container, Row, Col, Card, CardBody, Button } from "reactstrap";
-import { Breadcrumbs } from "../../../AbstractElements";
 import HeaderCard from "../../Common/Component/HeaderCard";
 import TooltipForm from "../../Forms/FormControl/TooltipForm";
 import apiClient from "../../../api/client";
 import { toast } from "react-toastify";
+import { useDispatch } from "react-redux";
+import { setBreadcrumb } from "../../../store/slices/breadcrumsInfo";
 
 const CreateQrFormPage = () => {
   const [optionForm, setOptionForm] = useState([]);
   const [qrResponse, setQrResponse] = useState(null);
+
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(
+      setBreadcrumb({
+        parent: "Create QR",
+        children: "Create QR",
+      }),
+    );
+  }, []);
 
   const handleCopyQrUrl = async () => {
     if (!qrResponse?.qr_url) {
@@ -39,10 +51,9 @@ const CreateQrFormPage = () => {
 
   return (
     <Fragment>
-      <Breadcrumbs mainTitle="Create QR" title="Create QR" />
       <Container fluid={true}>
         <Row>
-          <Col sm="12">
+          <Col sm="12" className="mt-4">
             <Card>
               <HeaderCard title="Create QR" />
               <CardBody>

@@ -7,22 +7,27 @@ import MoonLight from "./MoonLight";
 import CartHeader from "./CartHeader";
 import BookmarkHeader from "./BookmarkHeader";
 import UserHeader from "./UserHeader";
-import { LI, UL } from "../../../AbstractElements";
+import { Breadcrumbs, LI, UL } from "../../../AbstractElements";
 import { Col } from "reactstrap";
 import { useNavigate } from "react-router";
 import { LogIn } from "react-feather";
+import { useSelector } from "react-redux";
 
 const RightHeader = () => {
+  const { parent, children } = useSelector((state) => state.breadcrumsInfo);
+
+  console.log("satte", parent, children);
+
   return (
     <Fragment>
-      <Col
-        xxl="7"
-        xl="6"
-        md="7"
-        className="nav-right pull-right right-header col-8 p-0 ms-auto"
+      <div
+        className="nav-right pull-right right-header d-flex  align-items-center justify-content-between p-0 w-100"
+        style={{ gap: 24 }}
       >
+        {/* <div className="d-flex text-white"> */}
+        <Breadcrumbs mainTitle={parent} title={children} />
         {/* <Col md="8"> */}
-        <UL attrUL={{ className: "simple-list nav-menus flex-row" }}>
+        <UL attrUL={{ className: "" }}>
           {/* <Language />
           <Searchbar /> */}
           {/* <BookmarkHeader /> */}
@@ -32,8 +37,9 @@ const RightHeader = () => {
 
           {/* <UserHeader /> */}
         </UL>
+        {/* </div> */}
         {/* </Col> */}
-      </Col>
+      </div>
     </Fragment>
   );
 };

@@ -1,14 +1,15 @@
 import React, { Fragment, useEffect, useState } from "react";
-import { Breadcrumbs } from "../../../../AbstractElements";
-import { BecomeMember, SimplePricingCard } from "../../../../Constant";
+import { SimplePricingCard } from "../../../../Constant";
 import HeaderCard from "../../../Common/Component/HeaderCard";
 import Standards from "./Standard";
-import StandardPricingcard from "./StandardProcingCard";
 import { Card, Col, Container, Row } from "reactstrap";
 import apiClient from "../../../../api/client";
+import { useDispatch } from "react-redux";
+import { setBreadcrumb } from "../../../../store/slices/breadcrumsInfo";
 
 const PricingMembershipContain = () => {
   const [tariffs, setTariffs] = useState([]);
+  const dispatch = useDispatch();
 
   const getTariffs = async () => {
     try {
@@ -27,12 +28,21 @@ const PricingMembershipContain = () => {
     getTariffs();
   }, []);
 
+  useEffect(() => {
+    dispatch(
+      setBreadcrumb({
+        parent: "Pricing",
+        children: "Pricing",
+      }),
+    );
+  }, []);
+
   return (
     <Fragment>
-      <Breadcrumbs mainTitle="Pricing" title="Pricing" />
+      {/* <Breadcrumbs mainTitle="Pricing" title="Pricing" /> */}
       <Container fluid={true}>
         <Row>
-          <Col sm="12">
+          <Col sm="12" className="mt-4">
             {/* <Card>
               <HeaderCard title={BecomeMember} />
               <StandardPricingcard />
