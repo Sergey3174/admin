@@ -1,14 +1,13 @@
 {
   "files": {
-    "main.css": "/static/css/main.e52b52bd.css",
-    "main.js": "/static/js/main.224e4e31.js",
+    "main.css": "/static/css/main.49c54366.css",
+    "main.js": "/static/js/main.814c8a49.js",
     "static/js/453.de2cc6ca.chunk.js": "/static/js/453.de2cc6ca.chunk.js",
     "static/media/icofont.svg?v=1.0.0-beta": "/static/media/icofont.4f7f7bf78dfd2979cbba.svg",
     "static/media/3.jpg": "/static/media/3.f59b5eff4264637cb1a3.jpg",
     "static/media/1.jpg": "/static/media/1.8e9a44706c23d47eb951.jpg",
     "static/media/2.jpg": "/static/media/2.afd36dee72f7f83a7df4.jpg",
     "static/media/auth-bg.mp4": "/static/media/auth-bg.aa8635d8c1d045ce0510.mp4",
-    "static/media/profile-style-img3.png": "/static/media/profile-style-img3.fcd49aa67dacb0f5cfdb.png",
     "static/media/icofont.eot?v=1.0.0-beta": "/static/media/icofont.556fa8050e7e3b9a829d.eot",
     "static/media/icofont.ttf?v=1.0.0-beta": "/static/media/icofont.dae25655dd28a58eb576.ttf",
     "static/media/icofont.woff?v=1.0.0-beta": "/static/media/icofont.c2bb62e2c5c6870a5cb5.woff",
@@ -304,12 +303,12 @@
     "static/media/am.svg": "/static/media/am.0d5a20b88add27ad82af.svg",
     "static/media/de.svg": "/static/media/de.888f6bdce53030a6e80f.svg",
     "static/media/bd.svg": "/static/media/bd.7a30395b2f93bfd130e1.svg",
-    "main.e52b52bd.css.map": "/static/css/main.e52b52bd.css.map",
-    "main.224e4e31.js.map": "/static/js/main.224e4e31.js.map",
+    "main.49c54366.css.map": "/static/css/main.49c54366.css.map",
+    "main.814c8a49.js.map": "/static/js/main.814c8a49.js.map",
     "453.de2cc6ca.chunk.js.map": "/static/js/453.de2cc6ca.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.e52b52bd.css",
-    "static/js/main.224e4e31.js"
+    "static/css/main.49c54366.css",
+    "static/js/main.814c8a49.js"
   ]
 }

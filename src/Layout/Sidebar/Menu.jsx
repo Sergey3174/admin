@@ -40,6 +40,13 @@ export const MENUITEMS = [
             active: false,
             path: `${process.env.PUBLIC_URL}/service/create-qr-form`,
           },
+          {
+            title: "Account Check",
+            icon: "knowledgebase",
+            type: "link",
+            active: false,
+            path: `${process.env.PUBLIC_URL}/service/account-check`,
+          },
         ],
       },
     ],

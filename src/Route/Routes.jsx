@@ -4,6 +4,7 @@ import PricingMemberShip from "../Components/Application/Ecommerce/PricingMember
 import OrdersPage from "../Components/Pages/OrdersPage";
 import CreateQrFormPage from "../Components/Pages/CreateQrFormPage";
 import UsersProfileContain from "../Components/Application/Users/UsersProfile";
+import AccountCheckPage from "../Components/Pages/AccountCheckPage";
 
 export const routes = [
   // //page
@@ -22,6 +23,10 @@ export const routes = [
   {
     path: `${process.env.PUBLIC_URL}/service/create-qr-form`,
     Component: <CreateQrFormPage />,
+  },
+  {
+    path: `${process.env.PUBLIC_URL}/service/account-check`,
+    Component: <AccountCheckPage />,
   },
   {
     path: `${process.env.PUBLIC_URL}/info/profile`,

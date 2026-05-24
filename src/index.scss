@@ -14,3 +14,8 @@
 .no-arrows {
   -moz-appearance: textfield;
 }
+
+.rdg-cell-error  {
+  --rdg-error-cell-background-color: #2D3748;
+  --rdg-error-cell-color: #F7FAFC;
+}

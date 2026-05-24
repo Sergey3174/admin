@@ -3,8 +3,6 @@ import axios from "axios";
 
 export const API_BASE_URL = "http://185.80.234.165:5212";
 
-let isLoggingOut = false;
-
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
 });
@@ -23,11 +21,6 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    // if (error?.response?.status === 401 && !isLoggingOut) {
-    //   isLoggingOut = true;
-    //   logoutUser();
-    // }
-
     return Promise.reject(error);
   },
 );

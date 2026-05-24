@@ -22,12 +22,14 @@ import LearningProvider from "./_helper/Learning/LearningProvider";
 import FaqProvider from "./_helper/Faq/FaqProvider";
 import AnimationThemeProvider from "./_helper/AnimationTheme/AnimationThemeProvider";
 import CustomizerProvider from "./_helper/Customizer/CustomizerProvider";
+// import { ChakraProvider } from "@chakra-ui/react";
 import { Provider } from "react-redux";
 import store from "./store";
 
 const App = () => (
   <div className="App">
     <Provider store={store}>
+      {/* <ChakraProvider> */}
       <CustomizerProvider>
         <FaqProvider>
           <LearningProvider>
@@ -73,6 +75,7 @@ const App = () => (
           </LearningProvider>
         </FaqProvider>
       </CustomizerProvider>
+      {/* </ChakraProvider> */}
     </Provider>
   </div>
 );
